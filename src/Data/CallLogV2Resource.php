@@ -204,8 +204,7 @@ class CallLogV2Resource extends JsonResource
             'call_video_relay_side_b_remote_ip' => $data['call-video-relay-side-b-remote-ip'],
             'core_server' => $data['core-server'],
             'hide_from_results' => $data['hide-from-results'],
-            'is_trace_expected' => $data['is-trace-expected'],
-            'prefilled_trace_api' => $data['prefilled-trace-api'],
+            'is_trace_expected' => $data['is-trace-expected']
         ];
     }
 }
