@@ -16,9 +16,9 @@ use Didntread\NetSapiens\Enum\DialRuleApplication;
  * @property string $dial_rule_matching_day_of_week The days of the week on which the dial rule is active.
  * @property string $dial_rule_matching_start_date The start date from which the dial rule is active.
  * @property string $dial_rule_matching_end_date The end date until which the dial rule is active.
- * @property string $dial_rule_matching_start_time The start time from which the dial rule is active each day.
- * @property string $dial_rule_matching_end_time The end time until which the dial rule is active each day.
- * @property DialRuleApplication $dial_rule_application The application or action triggered by the dial rule.
+ * @property string|null $dial_rule_matching_start_time The start time from which the dial rule is active each day.
+ * @property string|null $dial_rule_matching_end_time The end time until which the dial rule is active each day.
+ * @property DialRuleApplication|null $dial_rule_application The application or action triggered by the dial rule, null for one this client does not know.
  * @property string $dial_rule_parameter Additional parameters for the dial rule.
  * @property string $dial_rule_translation_destination_scheme The scheme for the destination translation.
  * @property string $dial_rule_translation_destination_user The user component for the destination translation.
@@ -50,9 +50,9 @@ class DialRuleResource extends JsonResource
             'dial_rule_matching_day_of_week' => $parameters['dial-rule-matching-day-of-week'],
             'dial_rule_matching_start_date' => $parameters['dial-rule-matching-start-date'],
             'dial_rule_matching_end_date' => $parameters['dial-rule-matching-end-date'],
-            'dial_rule_matching_start_time' => $parameters['dial-rule-matching-start-time'],
-            'dial_rule_matching_end_time' => $parameters['dial-rule-matching-end-time'],
-            'dial_rule_application' => DialRuleApplication::from($parameters['dial-rule-application']),
+            'dial_rule_matching_start_time' => $parameters['dial-rule-matching-start-time'] ?? null,
+            'dial_rule_matching_end_time' => $parameters['dial-rule-matching-end-time'] ?? null,
+            'dial_rule_application' => DialRuleApplication::tryFrom($parameters['dial-rule-application'] ?? ''),
             'dial_rule_parameter' => $parameters['dial-rule-parameter'],
             'dial_rule_translation_destination_scheme' => $parameters['dial-rule-translation-destination-scheme'],
             'dial_rule_translation_destination_user' => $parameters['dial-rule-translation-destination-user'],

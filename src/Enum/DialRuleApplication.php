@@ -31,4 +31,5 @@ enum DialRuleApplication: string
     case ToUserNotifyOfRecording = 'to-user-notify-of-recording';
     case Hangup = 'hangup';
     case ToUserAnswerAndFakeRingback = 'to-user-answer-and-fake-ringback';
+    case CloudPbxFeatures = '<Cloud PBX Features>';
 }

@@ -24,13 +24,14 @@ use Didntread\NetSapiens\Enum\UserScope;
  * @property string $caller_id_name The default caller ID name.
  * @property string $dial_plan The dial plan associated with the user.
  * @property string $dial_policy The dial policy assigned to the user.
- * @property string $account_status The status of the user's account.
+ * @property string|null $account_status The status of the user's account.
  * @property int $active_calls_total_current The current number of active calls for the user.
  * @property bool $call_recordings_hide_from_others_enabled Whether call recordings are hidden from other users.
  * @property bool $call_screening_enabled Whether call screening is enabled for the user.
  * @property string $caller_id_number_emergency The emergency caller ID number.
  * @property Carbon $created_at The date and time when the account was created.
- * @property bool $directory_annouce_in_dial_by_name_enabled Whether the directory announces in the dial-by-name feature.
+ * @property bool $directory_announce_in_dial_by_name_enabled Whether the directory announces in the dial-by-name feature.
+ * @property bool $directory_annouce_in_dial_by_name_enabled Deprecated misspelling of directory_announce_in_dial_by_name_enabled.
  * @property string $directory_name_number_dtmf_mapping The DTMF mapping for the user's directory name.
  * @property bool $directory_name_visible_in_list_enabled Whether the user's name is visible in the directory list.
  * @property string $directory_override_order_duplicate_dtmf_mapping The override order for duplicate DTMF mappings in the directory.
@@ -75,6 +76,9 @@ class SiteResource extends JsonResource
             'domain' => $data['domain'],
         ];
 
+        // NetSapiens 45 fixed the spelling of this key, older versions still send the misspelled one
+        $directory_announce = Deserialize::bool($data['directory-announce-in-dial-by-name-enabled'] ?? $data['directory-annouce-in-dial-by-name-enabled'] ?? null);
+
         $this->properties = [
             'domain' => $data['domain'],
             'name_first_name' => $data['name-first-name'],
@@ -90,13 +94,14 @@ class SiteResource extends JsonResource
             'caller_id_name' => $data['caller-id-name'],
             'dial_plan' => $data['dial-plan'],
             'dial_policy' => $data['dial-policy'],
-            'account_status' => $data['account-status'],
+            'account_status' => $data['account-status'] ?? null,
             'active_calls_total_current' => $data['active-calls-total-current'],
             'call_recordings_hide_from_others_enabled' => Deserialize::bool($data['call-recordings-hide-from-others-enabled']),
             'call_screening_enabled' => Deserialize::bool($data['call-screening-enabled']),
             'caller_id_number_emergency' => $data['caller-id-number-emergency'],
             'created_at' => Carbon::parse($data['created-datetime']),
-            'directory_annouce_in_dial_by_name_enabled' => Deserialize::bool($data['directory-annouce-in-dial-by-name-enabled']),
+            'directory_announce_in_dial_by_name_enabled' => $directory_announce,
+            'directory_annouce_in_dial_by_name_enabled' => $directory_announce,
             'directory_name_number_dtmf_mapping' => $data['directory-name-number-dtmf-mapping'],
             'directory_name_visible_in_list_enabled' => Deserialize::bool($data['directory-name-visible-in-list-enabled']),
             'directory_override_order_duplicate_dtmf_mapping' => $data['directory-override-order-duplicate-dtmf-mapping'],

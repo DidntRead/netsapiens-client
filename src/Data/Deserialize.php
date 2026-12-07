@@ -6,9 +6,13 @@ use Didntread\NetSapiens\Data\AnswerRules\AnswerRules;
 
 class Deserialize
 {
-    public static function bool(string $value): bool
+    /**
+     * NetSapiens flags are "yes"/"no" strings. Fields missing from a response read as false
+     * rather than failing the whole resource, newer API versions omit some of them.
+     */
+    public static function bool(mixed $value): bool
     {
-        return $value === 'yes';
+        return $value === 'yes' || $value === true;
     }
 
     public static function answer_rules(array $value): AnswerRules

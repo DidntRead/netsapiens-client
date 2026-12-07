@@ -37,7 +37,8 @@ class VoicemailGreetingResource extends JsonResource
             'created_at' => Carbon::parse($parameters['created-datetime']),
             'file_access_url' => $parameters['file-access-url'],
             'file_script_text' => $parameters['file-script-text'],
-            'file_source' => FileSource::from($parameters['file-source']),
+            // Uploaded files come back with an empty source
+            'file_source' => FileSource::tryFrom($parameters['file-source'] ?? '') ?? FileSource::Unknown,
             'text_to_speech_voice_id' => $parameters['text-to-speech-voice-id'],
             'text_to_speech_language' => $parameters['text-to-speech-language'],
             'recorded_at' => Carbon::parse($parameters['recorded-datetime']),

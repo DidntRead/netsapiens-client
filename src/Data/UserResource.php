@@ -30,8 +30,9 @@ use Didntread\NetSapiens\Enum\UserScope;
  * @property bool $call_screening_enabled Whether call screening is enabled for the user.
  * @property string $caller_id_number_emergency The emergency caller ID number.
  * @property Carbon $created_at The date and time when the account was created.
- * @property bool $directory_annouce_in_dial_by_name_enabled Whether the directory announces in the dial-by-name feature.
- * @property string $directory_name_number_dtmf_mapping The DTMF mapping for the user's directory name.
+ * @property bool $directory_announce_in_dial_by_name_enabled Whether the directory announces in the dial-by-name feature.
+ * @property bool $directory_annouce_in_dial_by_name_enabled Deprecated misspelling of directory_announce_in_dial_by_name_enabled.
+ * @property string|null $directory_name_number_dtmf_mapping The DTMF mapping for the user's directory name.
  * @property bool $directory_name_visible_in_list_enabled Whether the user's name is visible in the directory list.
  * @property string $directory_override_order_duplicate_dtmf_mapping The override order for duplicate DTMF mappings in the directory.
  * @property string $email The user's email address.
@@ -55,7 +56,7 @@ use Didntread\NetSapiens\Enum\UserScope;
  * @property string $service_code The service code for the user.
  * @property string $status_message The user's status message.
  * @property bool $voicemail_enabled Whether voicemail is enabled for the user.
- * @property int $voicemail_greeting_index The index of the voicemail greeting.
+ * @property int|null $voicemail_greeting_index The index of the voicemail greeting, null when none is selected.
  * @property string $voicemail_login_pin The user's voicemail login PIN.
  * @property bool $voicemail_playback_announce_caller_id Whether the voicemail playback announces the caller ID.
  * @property bool $voicemail_playback_announce_date_time_received Whether voicemail playback announces the date and time received.
@@ -71,6 +72,9 @@ class UserResource extends JsonResource
         parent::__construct($client);
         $this->meta['domain'] = $parameters['domain'];
         $this->meta['id'] = $parameters['user'];
+
+        // NetSapiens 45 fixed the spelling of this key, older versions still send the misspelled one
+        $directory_announce = Deserialize::bool($parameters['directory-announce-in-dial-by-name-enabled'] ?? $parameters['directory-annouce-in-dial-by-name-enabled'] ?? null);
 
         $this->properties = [
             'domain' => $parameters['domain'],
@@ -94,8 +98,9 @@ class UserResource extends JsonResource
             'call_screening_enabled' => Deserialize::bool($parameters['call-screening-enabled']),
             'caller_id_number_emergency' => $parameters['caller-id-number-emergency'],
             'created_at' => Carbon::parse($parameters['created-datetime']),
-            'directory_annouce_in_dial_by_name_enabled' => Deserialize::bool($parameters['directory-annouce-in-dial-by-name-enabled']),
-            'directory_name_number_dtmf_mapping' => $parameters['directory-name-number-dtmf-mapping'],
+            'directory_announce_in_dial_by_name_enabled' => $directory_announce,
+            'directory_annouce_in_dial_by_name_enabled' => $directory_announce,
+            'directory_name_number_dtmf_mapping' => $parameters['directory-name-number-dtmf-mapping'] ?? null,
             'directory_name_visible_in_list_enabled' => Deserialize::bool($parameters['directory-name-visible-in-list-enabled']),
             'directory_override_order_duplicate_dtmf_mapping' => $parameters['directory-override-order-duplicate-dtmf-mapping'],
             'email' => $parameters['email'],
@@ -119,7 +124,7 @@ class UserResource extends JsonResource
             'service_code' => $parameters['service-code'],
             'status_message' => $parameters['status-message'],
             'voicemail_enabled' => Deserialize::bool($parameters['voicemail-enabled']),
-            'voicemail_greeting_index' => $parameters['voicemail-greeting-index'],
+            'voicemail_greeting_index' => $parameters['voicemail-greeting-index'] ?? null,
             'voicemail_login_pin' => $parameters['voicemail-login-pin'],
             'voicemail_playback_announce_caller_id' => Deserialize::bool($parameters['voicemail-playback-announce-caller-id']),
             'voicemail_playback_announce_date_time_received' => Deserialize::bool($parameters['voicemail-playback-announce-date-time-received']),
